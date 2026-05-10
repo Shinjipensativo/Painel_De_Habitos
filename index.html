@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Habitos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- barra de navegacao -->
+  <nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+      <span class="navbar-brand">Painel de Habitos</span>
+      <span class="text-white" id="data-hoje"></span>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- mensagem de feedback -->
+    <div id="alerta" class="alert d-none"></div>
+
+    <div class="row">
+
+      <!-- lado esquerdo: formulario -->
+      <div class="col-md-4">
+        <div class="card mb-3">
+          <div class="card-header bg-primary text-white">
+            Adicionar Habito
+          </div>
+          <div class="card-body">
+            <form id="form-habito">
+
+              <label for="nome-habito">Nome do habito:</label>
+              <input type="text" id="nome-habito" class="form-control mb-3" placeholder="Ex: Beber agua">
+
+              <label for="categoria">Categoria:</label>
+              <select id="categoria" class="form-select mb-3">
+                <option value="">Selecione</option>
+                <option value="Saude">Saude</option>
+                <option value="Estudo">Estudo</option>
+                <option value="Bem-estar">Bem-estar</option>
+                <option value="Produtividade">Produtividade</option>
+              </select>
+
+              <button type="submit" class="btn btn-primary">Adicionar</button>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- card de progresso -->
+        <div class="card">
+          <div class="card-body">
+            <p>Progresso de hoje:</p>
+            <div class="progress mb-2">
+              <div class="progress-bar" id="barra" style="width: 0%">0%</div>
+            </div>
+            <span class="badge bg-success" id="badge-ok">0 feitos</span>
+            <span class="badge bg-secondary" id="badge-total">0 total</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- lado direito: lista e tabela -->
+      <div class="col-md-8">
+
+        <h5>Meus Habitos de Hoje</h5>
+
+        <p id="msg-vazio">Nenhum habito adicionado ainda.</p>
+
+        <!-- lista de habitos -->
+        <ul class="list-group mb-4" id="lista-habitos"></ul>
+
+        <!-- tabela de streaks -->
+        <h5>Sequencia de dias (Streak)</h5>
+        <table class="table table-bordered table-hover">
+          <thead class="table-primary">
+            <tr>
+              <th>Habito</th>
+              <th>Categoria</th>
+              <th>Streak</th>
+              <th>Remover</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-body">
+            <tr>
+              <td colspan="4" class="text-center">Nenhum habito.</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+    <!-- progresso semanal -->
+    <h5 class="mt-3">Progresso da Semana</h5>
+    <div class="accordion" id="accordion-semanal"></div>
+
+  </div>
+
+  <!-- modal para confirmar remocao -->
+  <div class="modal fade" id="modal-excluir" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Remover habito</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          Tem certeza que deseja remover o habito <strong id="nome-excluir"></strong>?
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" id="btn-excluir">Remover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

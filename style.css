@@ -1,0 +1,56 @@
+/* estilo geral da pagina */
+body {
+  background-color: #f0f2f5;
+}
+
+/* deixa o card com uma sombra */
+.card {
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* estilo dos itens da lista */
+.item-habito {
+  border-left: 5px solid blue;
+}
+
+/* quando o habito estiver marcado como feito */
+.item-habito.feito {
+  border-left-color: green;
+  background-color: #d4edda;
+}
+
+/* risco no nome quando concluido */
+.item-habito.feito label {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* muda o cursor quando passa o mouse no item */
+.item-habito:hover {
+  background-color: #e8f0fe;
+}
+
+/* caixinha dos dias da semana */
+.caixa-dia {
+  width: 35px;
+  height: 35px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 31px;
+  display: inline-block;
+  margin: 2px;
+  font-size: 12px;
+}
+
+/* dia que foi concluido fica verde */
+.caixa-dia.concluido {
+  background-color: green;
+  color: white;
+  border-color: green;
+}
+
+/* borda azul no dia de hoje */
+.caixa-dia.hoje {
+  border-color: blue;
+}
